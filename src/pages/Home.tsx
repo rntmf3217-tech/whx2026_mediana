@@ -112,7 +112,11 @@ export function Home() {
       alert("Please select a product interest.");
       return;
     }
-    
+    if (!tradingExperience) {
+      alert("Please select whether you have worked with Mediana before.");
+      return;
+    }
+
     if (!agreedToPolicy) {
       alert("Please agree to the Privacy Policy and Collection and Use of Personal Information.");
       return;
@@ -539,7 +543,7 @@ export function Home() {
                                 type="checkbox" 
                                 className="peer sr-only"
                                 checked={tradingExperience === 'Yes'}
-                                onChange={() => setTradingExperience(prev => prev === 'Yes' ? null : 'Yes')}
+                                onChange={() => setTradingExperience('Yes')}
                               />
                               <div className="w-6 h-6 rounded-md border border-white/20 bg-black/40 peer-checked:bg-white peer-checked:border-white transition-all"></div>
                               <CheckCircle className="w-4 h-4 text-black absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity" />
@@ -554,7 +558,7 @@ export function Home() {
                                 type="checkbox" 
                                 className="peer sr-only"
                                 checked={tradingExperience === 'No'}
-                                onChange={() => setTradingExperience(prev => prev === 'No' ? null : 'No')}
+                                onChange={() => setTradingExperience('No')}
                               />
                               <div className="w-6 h-6 rounded-md border border-white/20 bg-black/40 peer-checked:bg-white peer-checked:border-white transition-all"></div>
                               <CheckCircle className="w-4 h-4 text-black absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity" />
