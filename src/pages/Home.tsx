@@ -9,7 +9,6 @@ import { addBooking, getBookingsByDate, createNotification } from "../lib/store"
 import { Booking } from "../lib/types";
 import { sendConfirmationEmail } from "../lib/email";
 import { cn } from "../lib/utils";
-import whxLogo from "../assets/WHX_logo.png";
 
 export function Home() {
   const { edition } = useEdition();
@@ -242,12 +241,13 @@ export function Home() {
                 Connecting All Care for a Better Life
               </p>
 
-              {/* Exhibition logo + name on one line. Logo comes from the edition;
-                  the bundled WHX asset is only a fallback for the WHX event. */}
+              {/* Exhibition logo + name on one line. Logo comes only from the edition
+                  (logo_url): exhibition logos often carry that year's dates, so no
+                  bundled fallback — a missing logo is better than a wrong date. */}
               <div className="flex items-center gap-4 md:gap-8">
-                {(edition.logoUrl || edition.eventKey === "whx") && (
+                {edition.logoUrl && (
                   <img
-                    src={edition.logoUrl || whxLogo}
+                    src={edition.logoUrl}
                     alt=""
                     aria-hidden
                     className="h-12 sm:h-14 md:h-24 lg:h-28 w-auto object-contain shrink-0"
