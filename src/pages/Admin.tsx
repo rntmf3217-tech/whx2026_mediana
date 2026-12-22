@@ -435,7 +435,7 @@ export function Admin() {
 
   const handleLogout = () => {
     localStorage.removeItem("adminAuth");
-    try { sessionStorage.removeItem("hostAdminPassword"); } catch { /* ignore */ }
+    try { localStorage.removeItem("hostAdminPassword"); } catch { /* ignore */ }
     navigate("/admin/login");
   };
 

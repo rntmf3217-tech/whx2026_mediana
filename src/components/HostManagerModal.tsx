@@ -5,18 +5,19 @@ import { cn } from "../lib/utils";
 import { hostAdmin, HostAdminError, type HostRecord } from "../lib/hosts";
 
 // Admin-page dialog to add / edit / deactivate / delete meeting hosts.
-// Every change goes through /api/hosts, which checks a server-only password;
-// the password is kept for this browser tab only.
+// Every change goes through /api/hosts, which checks a server-only password.
+// The password is remembered in this browser (asked once per PC) until logout
+// or until the server rejects it.
 
 const PASSWORD_KEY = "hostAdminPassword";
 
 function readStoredPassword() {
-  try { return sessionStorage.getItem(PASSWORD_KEY) || ""; } catch { return ""; }
+  try { return localStorage.getItem(PASSWORD_KEY) || ""; } catch { return ""; }
 }
 function storePassword(value: string | null) {
   try {
-    if (value) sessionStorage.setItem(PASSWORD_KEY, value);
-    else sessionStorage.removeItem(PASSWORD_KEY);
+    if (value) localStorage.setItem(PASSWORD_KEY, value);
+    else localStorage.removeItem(PASSWORD_KEY);
   } catch { /* storage unavailable — the password just won't be remembered */ }
 }
 
