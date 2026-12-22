@@ -28,6 +28,13 @@ async function findHostInTable(host: string): Promise<{ name: string; email: str
   }
 }
 
+// Test bookings: a customer email with "+test" (e.g. soi+test@mediana.co.kr) sends the
+// host email to that tester (soi@mediana.co.kr) instead of the real host.
+function testerAddress(email: unknown): string | null {
+  const m = /^([^@+]+)\+test\d*@(.+)$/i.exec(String(email || '').trim());
+  return m ? `${m[1]}@${m[2]}`.toLowerCase() : null;
+}
+
 function findHostInEnv(host: string): { name: string; email: string } | null {
   let hostEmails: Record<string, string> = {};
   try {
@@ -86,7 +93,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const hostName = String(host).trim();
   const found = (await findHostInTable(hostName)) ?? findHostInEnv(hostName);
   const hostKey = found?.name;
-  const hostEmail = found?.email;
+  const tester = testerAddress(customer_email);
+  if (tester && found) console.log(`Test booking: host email for ${hostKey} goes to ${tester}`);
+  const hostEmail = found ? (tester ?? found.email) : undefined;
   if (!hostEmail) {
     console.log(`Skipping host notification: no email for host "${host}"`);
     return res.status(200).json({ skipped: 'unknown host' });

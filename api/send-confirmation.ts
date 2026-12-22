@@ -1,5 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
+// Test bookings: a customer email with "+test" (e.g. soi+test@mediana.co.kr) sends the
+// internal notice only to that person's own address on the admin list, not the whole team.
+function testerAddress(email: unknown): string | null {
+  const m = /^([^@+]+)\+test\d*@(.+)$/i.exec(String(email || '').trim());
+  return m ? `${m[1]}@${m[2]}`.toLowerCase() : null;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS setup
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -115,7 +122,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
             if (adminListRes.ok) {
                 const adminData = await adminListRes.json();
-                const admins = adminData || []; // Stibee list API returns array directly in test
+                const allAdmins = adminData || []; // Stibee list API returns array directly in test
+                const tester = testerAddress(subscriber);
+                const admins = tester
+                    ? allAdmins.filter((a: { email?: string }) => a.email?.toLowerCase() === tester)
+                    : allAdmins;
+                if (tester) console.log(`Test booking: admin notice only to ${tester} (${admins.length} match)`);
                 console.log(`Found ${admins.length} admins to notify.`);
 
                 // Step 2.2: Trigger email for each admin
