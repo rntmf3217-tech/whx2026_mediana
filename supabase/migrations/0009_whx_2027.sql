@@ -4,7 +4,7 @@
 --
 -- 일정·운영시간 출처: https://www.worldhealthexpo.com/events/healthcare/dubai
 --   2027-01-25(월) 11:00–18:00 / 01-26·27 10:00–18:00 / 01-28(목) 10:00–17:00
--- 부스: 2026과 동일 N27.B58, Dubai Exhibition Centre (사용자 확인)
+-- 부스: N27.A58, Dubai Exhibition Centre (사용자 확인; 2026은 N27.B58)
 -- 로고: logo_url 없음 → 앱에 번들된 WHX 로고 사용
 -- 담당자: 실제 선택 목록은 hosts 테이블(관리자 "담당자 관리")이 우선, 아래 hosts는 fallback
 --
@@ -23,7 +23,7 @@ values (
      "2027-01-27": {"start": "10:00", "end": "18:00"},
      "2027-01-28": {"start": "10:00", "end": "17:00"}
    }'::jsonb,
-  'N27.B58', 'Dubai Exhibition Centre', 'Dubai, UAE',
+  'N27.A58', 'Dubai Exhibition Centre', 'Dubai, UAE',
   '["Michael","Bruce","Anna","Walter","Haylee","Marc"]'::jsonb,
   true, true
 )
